@@ -1,7 +1,8 @@
 const router = require("express").Router();
 
-const { User } = require("../../models");
+console.log("USER ROUTES FILE LOADED");
 
+const User = require("../../models/User.js");
 const { signToken } = require("../../utils/auth");
 
 // register user
@@ -13,14 +14,20 @@ router.post("/register", async (req, res) => {
 
     res.status(201).json({ token, user });
   } catch (err) {
-    res.status(400).json(err);
+    console.log("REGISTER ERROR:", err);
+
+    res.status(400).json({
+      message: err.message,
+    });
   }
 });
 
 // login user
 router.post("/login", async (req, res) => {
   try {
-    const user = await User.findOne({ email: req.body.email });
+    const user = await User.findOne({
+      email: req.body.email,
+    });
 
     if (!user) {
       return res.status(400).json({
@@ -28,7 +35,9 @@ router.post("/login", async (req, res) => {
       });
     }
 
-    const correctPw = await user.isCorrectPassword(req.body.password);
+    const correctPw = await user.isCorrectPassword(
+      req.body.password
+    );
 
     if (!correctPw) {
       return res.status(400).json({
@@ -40,7 +49,11 @@ router.post("/login", async (req, res) => {
 
     res.json({ token, user });
   } catch (err) {
-    res.status(500).json(err);
+    console.log("LOGIN ERROR:", err);
+
+    res.status(500).json({
+      message: err.message,
+    });
   }
 });
 
