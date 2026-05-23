@@ -1,13 +1,14 @@
 {
   "name": "secure-record-storage",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Secure Notes API with authentication and authorization using Express, MongoDB, and JWT",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "dev": "nodemon server.js"
   },
   "keywords": [],
-  "author": "",
+  "author": "Monica Davila",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
